@@ -2,17 +2,15 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Cấu hình trang web
+
 st.set_page_config(
     page_title="Quản lý điểm sinh viên",
     page_icon="🎓",
     layout="centered"
 )
 
-# 1. Tiêu đề ứng dụng
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
-# 2. Tạo DataFrame 10 sinh viên và tính điểm tổng kết
 data = {
     "Họ tên": ["An", "Bình", "Chi", "Dũng", "Hà", "Lan", "Minh", "Nam", "Phúc", "Trang"],
     "Chuyên cần": [8.0, 8.5, 7.0, 9.0, 7.5, 6.0, 9.0, 7.0, 8.0, 9.5],
@@ -28,8 +26,6 @@ df["Tổng kết"] = (
     0.30 * df["Giữa kỳ"] +
     0.50 * df["Cuối kỳ"]
 ).round(2)
-
-# Xếp loại theo quy định
 def xep_loai(diem):
     if diem >= 8.5:
         return "Giỏi"
@@ -41,12 +37,9 @@ def xep_loai(diem):
         return "Yếu"
 
 df["Xếp loại"] = df["Tổng kết"].apply(xep_loai)
-
-# 3. Hiển thị bảng điểm của 10 sinh viên
 st.subheader("1. Bảng điểm của 10 sinh viên")
 st.dataframe(df, use_container_width=True, hide_index=True)
 
-# 4. Hiển thị thống kê: điểm trung bình, cao nhất, thấp nhất, số SV đạt
 st.subheader("2. Thống kê kết quả học tập")
 
 diem_tb = df["Tổng kết"].mean()
@@ -61,8 +54,6 @@ with col1:
 with col2:
     st.metric("Số sinh viên đạt (≥ 5.0)", f"{so_sv_dat} / {len(df)} sinh viên")
     st.error(f"Sinh viên điểm thấp nhất: **{sv_thap_nhat['Họ tên']}** ({sv_thap_nhat['Tổng kết']} điểm)")
-
-# 5. Danh sách xổ xuống (Selectbox) tra cứu từng sinh viên
 st.subheader("3. Tra cứu điểm theo sinh viên")
 sv_duoc_chon = st.selectbox("Chọn một sinh viên:", df["Họ tên"])
 
@@ -75,7 +66,6 @@ c3.metric("Cuối kỳ", sv_row["Cuối kỳ"])
 c4.metric("Điểm tổng kết", sv_row["Tổng kết"])
 c5.metric("Xếp loại", sv_row["Xếp loại"])
 
-# 6. Biểu đồ cột điểm tổng kết của 10 sinh viên
 st.subheader("4. Biểu đồ điểm tổng kết của 10 sinh viên")
 
 fig, ax = plt.subplots(figsize=(8, 4.8))
